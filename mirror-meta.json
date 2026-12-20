@@ -1,0 +1,10 @@
+{
+  "source_url": "https://muse.ai/",
+  "fetched_at_utc": "2026-12-20T13:05:01Z",
+  "fetched_at_compact": "20261220T130501Z",
+  "final_url": "https://muse.ai/",
+  "http_status": 200,
+  "title": "Muse \u2014 Your Personal AI Agent from Meta",
+  "scope": "pre-login / unauthenticated landing page only; no login attempted, no account created, no form submitted",
+  "fetched_size_bytes_html": 89399
+}
