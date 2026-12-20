@@ -80,7 +80,12 @@ problems, fixed as follows (no animation code was rewritten):
   remaining rebus inline-icon set (@2x for all icons, plus
   `icon-clock`, `icon-laptop`, `icon-notebook`, `icon-pencils`,
   `icon-clipboard`, `e-03` at 1x), and the App Store / Play Store QR
-  images — 40 files, about 14 MB.
+  images — 40 files, about 14 MB. A later live check found the
+  en-US locale catalog overrides `messaging` with
+  `en_US/messaging`, so the 4 files under `images/landing/en_US/`
+  (`messaging.webp`, `messaging@2x.webp`, `messaging-dark.webp`,
+  `messaging-dark@2x.webp`, about 4.8 MB) were added as well —
+  44 files in total for this fix.
 
 All animations that work in the live mirror are the original site's
 own CSS/JS/videos; no fallback animation code was added. Behaviour
