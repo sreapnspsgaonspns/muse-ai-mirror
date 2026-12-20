@@ -53,6 +53,41 @@ at a domain root. Visible page content was not bannered or redesigned.
   inert offline. The server-rendered landing content and its CSS,
   fonts, images and videos are mirrored.
 
+## Animation fix (separate from the original fetch)
+
+The first published mirror rendered the server HTML/CSS correctly but
+its animations were inert: the hero rotating phrases stayed on the
+first phrase, the avatar videos stayed paused, and the six feature
+visual panels stayed empty. Diagnosis found only original-code/path
+problems, fixed as follows (no animation code was rewritten):
+
+- The Turbopack runtime defaulted its chunk base to the absolute
+  `/_next/` path, which 404s under the GitHub Pages subpath, so
+  dynamically loaded client chunks (hero phrase cycler, feature
+  visuals, avatar videos) never booted. The runtime fallback base and
+  an inline `TURBOPACK_CHUNK_BASE_PATH="./_next/"` now resolve chunk
+  URLs relative to this subpath.
+- Root-absolute asset strings inside the original JS chunks
+  (`/images/...`, `/videos/avatars/...`) and the `srcSet` 2x entries
+  in `index.html` were rewritten to relative `./images/...` /
+  `./videos/...` paths (53 replacements across 4 JS chunks and
+  `index.html`, plus 1 dynamic-CSS prefix in another chunk).
+- The feature visuals are loaded by the original JS from template
+  URLs (`/images/landing/<feature>.webp`) and were never part of the
+  static HTML, so they had not been downloaded. Added from muse.ai:
+  `approvals`, `browser`, `goals`, `messaging`, `secure-storage`
+  (light + dark, 1x + @2x), `connectors` (light, 1x + @2x), the
+  remaining rebus inline-icon set (@2x for all icons, plus
+  `icon-clock`, `icon-laptop`, `icon-notebook`, `icon-pencils`,
+  `icon-clipboard`, `e-03` at 1x), and the App Store / Play Store QR
+  images — 40 files, about 14 MB.
+
+All animations that work in the live mirror are the original site's
+own CSS/JS/videos; no fallback animation code was added. Behaviour
+that genuinely requires muse.ai servers (login/session APIs, RSC
+navigation) remains non-functional in the mirror, as described under
+Limitations. The original fetch timestamp above is unchanged.
+
 ## Attribution and rights
 
 All content, branding, media and software on the mirrored page belong
